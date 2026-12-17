@@ -162,6 +162,9 @@ function build(){
  const json=JSON.stringify(config).replace(/</g,'\\u003c');
  // The config is inline for early initialization without an extra request.
  html=only(html,/<script id="xmas-gift-runtime">[^]*?<\/script>/,()=>'<script>globalThis.__XMAS_CONFIG='+json+';</script><script id="xmas-gift-runtime">'+safeInline(runtime)+'</script>','runtime');
+ // Prevent browser auto-darkening from altering the authored dark WebGL scene.
+ html=html.replace(/<meta\b[^>]*\bname=["']color-scheme["'][^>]*>\s*/gi,'');
+ html=only(html,/<head(?:\s[^>]*)?>/i,m=>m+'<meta name="color-scheme" content="only light"><style>:root{color-scheme:only light!important}</style>','early color scheme');
  html=only(html,'</head>','<link rel="stylesheet" href="./overrides.css"></head>');
  html=only(html,'</body>','<script src="./celebration.js" defer></script></body>');
  // All generated URLs are relative: work at /christmas-tree/ as well as a custom domain.

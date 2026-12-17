@@ -3,6 +3,58 @@
   "greeting": "",
   "defaultTheme": "galaxy",
   "playMusicOnFirstInteraction": true,
-  "music": null,
-  "photos": []
+  "music": "media/music.m4a",
+  "photos": [
+    {
+      "file": "media/photo-01.webp"
+    },
+    {
+      "file": "media/photo-02.webp"
+    },
+    {
+      "file": "media/photo-03.webp"
+    },
+    {
+      "file": "media/photo-04.webp"
+    },
+    {
+      "file": "media/photo-05.webp"
+    },
+    {
+      "file": "media/photo-06.webp"
+    },
+    {
+      "file": "media/photo-07.webp"
+    },
+    {
+      "file": "media/photo-08.webp"
+    },
+    {
+      "file": "media/photo-09.webp"
+    },
+    {
+      "file": "media/photo-10.webp"
+    },
+    {
+      "file": "media/photo-11.webp"
+    },
+    {
+      "file": "media/photo-12.webp"
+    },
+    {
+      "file": "media/photo-13.webp"
+    },
+    {
+      "file": "media/photo-14.webp"
+    },
+    {
+      "file": "media/photo-15.webp"
+    },
+    {
+      "file": "media/photo-16.webp"
+    },
+    {
+      "file": "media/photo-17.webp"
+    }
+  ]
 }

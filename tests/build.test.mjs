@@ -32,3 +32,14 @@ test('adaptations and JS syntax',()=>{
     }
   } finally {rmSync(tmp,{recursive:true,force:true})}
 });
+
+test('configured default photos and music are included in the Pages output',()=>{
+  const cfg=JSON.parse(readFileSync(join(dir,'content/config.json'),'utf8'));
+  const inline=JSON.parse(html.match(/globalThis\.__XMAS_CONFIG=([^<]+);<\/script>/)[1]);
+  assert.deepEqual(inline.photos,cfg.photos);
+  assert.equal(inline.music,cfg.music);
+  for(const f of [...cfg.photos.map(p=>p.file),...(cfg.music?[cfg.music]:[])]) {
+    assert(existsSync(join(dir,'content',f)),f);
+    assert(readFileSync(join(dir,'content',f)).length>0,f);
+  }
+});

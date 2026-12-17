@@ -20,6 +20,38 @@ with sync_playwright() as p:
             page.screenshot(path=str(out/(label+'-fail.png')))
             raise
         print('READY',label,page.locator('xmas-tree').evaluate('(e)=>({...e.dataset})'),flush=True)
+        media=page.evaluate('''async () => {
+          await globalThis.__xmasGiftReady;
+          const cfg=globalThis.__XMAS_CONFIG;
+          const db=await new Promise((resolve,reject)=>{
+            const r=indexedDB.open('christmas-tree-71',2);
+            r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);
+          });
+          const read=(store,pick)=>new Promise((resolve,reject)=>{
+            const req=pick(db.transaction(store,'readonly').objectStore(store));
+            req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+          });
+          const [photos,music]=await Promise.all([read('photos',s=>s.getAll()),read('music',s=>s.get('track'))]);
+          db.close();
+          const presets=photos.filter(d=>d.id.startsWith('preset-71-'));
+          let duration=null;
+          if(music){
+            const audio=new Audio();
+            const url=URL.createObjectURL(music);
+            try{
+              duration=await new Promise((resolve,reject)=>{
+                const t=setTimeout(()=>reject(Error('Audio metadata timeout')),20000);
+                audio.onloadedmetadata=()=>{clearTimeout(t);resolve(audio.duration)};
+                audio.onerror=()=>{clearTimeout(t);reject(Error('Audio load error'))};
+                audio.preload='metadata';audio.src=url;
+              });
+            }finally{audio.removeAttribute('src');URL.revokeObjectURL(url)}
+          }
+          return {expected:cfg.photos.length,photos:presets.length,validPhotos:presets.every(p=>p.blob.size>0),musicConfigured:!!cfg.music,musicBytes:music?.size??0,duration};
+        }''')
+        assert media['expected']==media['photos'] and media['validPhotos'],media
+        if media['musicConfigured']: assert media['musicBytes']>0 and media['duration']>0,media
+        print('MEDIA OK',label,media,flush=True)
         if page.locator('xmas-tree[data-opening]').count(): page.mouse.click(120,100)
         page.wait_for_selector('xmas-tree:not([data-opening])',timeout=90000)
         page.wait_for_timeout(9000)

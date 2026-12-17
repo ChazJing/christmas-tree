@@ -8,7 +8,8 @@
 - [React Bits Pro · Celebration Cursor](https://pro.reactbits.dev/docs/components/celebration-cursor)：彩纸光标效果的设计灵感。此处光标动画为独立实现，未使用或再分发 Pro 组件代码。
 - [MediaPipe Tasks Vision](https://github.com/google-ai-edge/mediapipe) 及 Hand Landmarker 模型：Apache License 2.0（原项目随附）。
 - 字体：[Long Cang](https://fonts.google.com/specimen/Long+Cang)、[Pinyon Script](https://fonts.google.com/specimen/Pinyon+Script)、[Archivo](https://fonts.google.com/specimen/Archivo)、[Noto Sans SC](https://fonts.google.com/specimen/Noto+Sans+SC)（原项目字体子集），沿用 SIL Open Font License 1.1。各第三方许可全文见 [licenses/](licenses/)。
-- 默认八音盒曲目及贺卡由原项目提供；原项目说明曲目为公有领域圣诞曲的现场合成编配。
+- 原项目自带的八音盒曲目及贺卡仍可作为备用素材；原项目说明其曲目为公有领域圣诞曲的现场合成编配。
+- 当前背景音乐：HOYO-MiX《华灯星聚 Myriad of Lights》（用户提供的音频经 AAC 压缩），音乐及相关版权归权利人所有。
 
 ## 构建与部署
 

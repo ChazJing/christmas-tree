@@ -1,9 +1,6 @@
 name: Deploy Christmas tree to Pages
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/pages.yml']
 permissions:
   contents: read
   pages: write
@@ -24,19 +21,6 @@ jobs:
           node-version: 22
       - run: npm run build
       - run: npm test
-      - name: Build isolated dark-mode preview
-        run: |
-          git worktree add --detach "$RUNNER_TEMP/xmas-preview" origin/test/dark-mode || (git fetch origin refs/heads/test/dark-mode && git worktree add --detach "$RUNNER_TEMP/xmas-preview" FETCH_HEAD)
-          cd "$RUNNER_TEMP/xmas-preview"
-          npm run build
-          npm test
-          python3 - <<'PY'
-          from pathlib import Path
-          p = Path('public/index.html')
-          p.write_text(p.read_text().replace('christmas-tree-71', 'christmas-tree-preview-71'))
-          PY
-          mkdir -p "$GITHUB_WORKSPACE/public/preview"
-          cp -a public/. "$GITHUB_WORKSPACE/public/preview/"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

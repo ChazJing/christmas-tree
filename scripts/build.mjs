@@ -72,6 +72,8 @@ function patchEngine(html){
    // More conservative mobile pixel budget even with extra ornaments.
    code=only(code,'this.#t?.55:1','this.#t?.52:1');
    code=only(code,'this.#f=Math.min(devicePixelRatio,ln)','this.#f=Math.min(devicePixelRatio,this.#t?1.5:ln)');
+   // Keep transitions responsive at lower frame rates without unbounded time jumps.
+   code=only(code,'this.#n.step(Math.min(t/1e3,.05)),this.#pp(Math.min(t/1e3,.05))','this.#n.step(Math.min(t/1e3,.15)),this.#pp(Math.min(t/1e3,.15))');
    return '<script type="module">'+code+'</script>';
  },'main WebGL module');
 }
@@ -182,6 +184,7 @@ function build(){
  cpSync(join(root,'src/celebration.js'),join(OUT,'celebration.js'));
  cpSync(join(root,'content'),join(OUT,'content'),{recursive:true});
  cpSync(join(root,'LICENSE'),join(OUT,'LICENSE.txt'));
+ cpSync(join(root,'licenses'),join(OUT,'licenses'),{recursive:true});
  writeFileSync(join(OUT,'.nojekyll'),'');
  console.log('Built static website:',(Buffer.byteLength(html)/1024).toFixed(1)+' KB HTML',readdirSync(ASSETS).length+' assets');
 }

@@ -7,7 +7,7 @@
 - 特别感谢原项目作者 [十月（Octy-10）](https://github.com/Octy-10)，感谢其开源分享的 WebGL 粒子圣诞树、贺卡、动画、交互和八音盒音乐等实现。原项目采用 [MIT License](LICENSE)，完整保留其版权声明。
 - [React Bits Pro · Celebration Cursor](https://pro.reactbits.dev/docs/components/celebration-cursor)：彩纸光标效果的设计灵感。此处光标动画为独立实现，未使用或再分发 Pro 组件代码。
 - [MediaPipe Tasks Vision](https://github.com/google-ai-edge/mediapipe) 及 Hand Landmarker 模型：Apache License 2.0（原项目随附）。
-- 字体：[Long Cang](https://fonts.google.com/specimen/Long+Cang)、[Pinyon Script](https://fonts.google.com/specimen/Pinyon+Script)、[Archivo](https://fonts.google.com/specimen/Archivo)、[Noto Sans SC](https://fonts.google.com/specimen/Noto+Sans+SC)（原项目字体子集），沿用 SIL Open Font License 1.1。
+- 字体：[Long Cang](https://fonts.google.com/specimen/Long+Cang)、[Pinyon Script](https://fonts.google.com/specimen/Pinyon+Script)、[Archivo](https://fonts.google.com/specimen/Archivo)、[Noto Sans SC](https://fonts.google.com/specimen/Noto+Sans+SC)（原项目字体子集），沿用 SIL Open Font License 1.1。各第三方许可全文见 [licenses/](licenses/)。
 - 默认八音盒曲目及贺卡由原项目提供；原项目说明曲目为公有领域圣诞曲的现场合成编配。
 
 ## 构建与部署

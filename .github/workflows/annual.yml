@@ -14,7 +14,7 @@ jobs:
       ADMIN_PASSWORD: ci-only-password-12345
       COOKIE_SECURE: 'false'
       PORT: '8082'
-      DATA_DIR: ${{ runner.temp }}/annual-preview-data
+      DATA_DIR: /tmp/annual-preview-data
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

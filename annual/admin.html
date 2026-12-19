@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><title>记忆管理 · 齐一</title><link rel="stylesheet" href="/admin.css"><script src="/admin.js" defer></script></head>
+<body>
+<header><div><a href="/" class="back">← 返回记忆树</a><h1>年度记忆 <span>管理</span></h1></div><button id="logout" hidden>退出登录</button></header>
+<main>
+<section id="login" class="login" hidden>
+<h2>管理登录</h2>
+<form id="login-form"><label for="password">管理密码</label><input id="password" type="password" required maxlength="256" autocomplete="current-password"><button class="primary" type="submit">进入管理</button></form>
+</section>
+<div id="status" role="status" aria-live="polite">正在连接…</div>
+<section id="workspace" hidden>
+<nav class="tabs" aria-label="管理分类"><button id="photos-tab" aria-pressed="true">图片</button><button id="texts-tab" aria-pressed="false">文字</button></nav>
+<section id="photos">
+<div class="section-head"><h2>照片 <small id="photo-total"></small></h2><label class="primary upload">批量上传<input id="upload" type="file" accept="image/*,.heic,.heif" multiple></label></div>
+<div id="upload-progress" role="status"></div>
+<div id="photo-grid" class="grid"></div>
+<div id="photo-pages" class="pager"><button id="photo-prev">上一页</button><span id="photo-page"></span><button id="photo-next">下一页</button></div>
+</section>
+<section id="texts" hidden>
+<nav class="subtabs" aria-label="文字类型"><button id="wish-tab" aria-pressed="true">烟花祝语</button><button id="letter-tab" aria-pressed="false">信笺摘抄</button></nav>
+<form id="text-form" class="composer"><label for="new-text" id="text-label">新增烟花祝语（最多 60 字）</label><textarea id="new-text" maxlength="60" required rows="3" placeholder="写下一句话"></textarea><button class="primary" type="submit">添加</button></form>
+<div id="text-list" class="text-grid"></div>
+<div id="text-pages" class="pager"><button id="text-prev">上一页</button><span id="text-page"></span><button id="text-next">下一页</button></div>
+</section>
+</section>
+</main>
+<dialog id="photo-preview" aria-label="照片预览"><button id="preview-close" aria-label="关闭">×</button><img alt="照片预览"><p></p></dialog>
+</body></html>

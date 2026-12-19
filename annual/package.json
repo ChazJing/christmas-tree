@@ -1,0 +1,7 @@
+{
+  "name": "annual-memory-2026",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=24"},
+  "dependencies": {"sharp": "0.35.6"}
+}

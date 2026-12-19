@@ -1,0 +1,37 @@
+:root {color-scheme:dark}
+.stage .signature-71 {font:400 clamp(2.7rem,4vw,4rem)/1 "Long Cang","STXingkai","KaiTi",cursive;color:#f4debd;letter-spacing:.03em}
+.stage .title[data-astro-cid-jwurbz7j]{font-family:"Long Cang","STXingkai","KaiTi",cursive;font-weight:400;line-height:1.18}
+.stage .title .line[data-astro-cid-jwurbz7j]{padding:.1em .12em;white-space:nowrap}
+.stage:not([data-opening]) .title[data-astro-cid-jwurbz7j]{font-size:clamp(1.8rem,3.25vw,3.9rem);gap:.1em}
+.stage .corner[data-astro-cid-6jukbrj4]{top:6rem}
+.annual-footer {position:absolute;left:max(var(--gutter),env(safe-area-inset-left));bottom:max(.7rem,env(safe-area-inset-bottom));display:flex;gap:1.2rem;z-index:3;font-size:.72rem;color:#c4b8a9}
+.annual-footer a,.annual-footer button{font:inherit;color:inherit;text-decoration:none;background:none;border:0;padding:.4em 0;cursor:pointer}
+.stage .signature-71{bottom:calc(max(var(--edge),env(safe-area-inset-bottom)) + 1.25rem)}
+.annual-nav{position:absolute;left:50%;bottom:1.55rem;transform:translateX(-50%);display:flex;align-items:center;gap:.4rem;z-index:3;background:#101019ad;border:1px solid #c9b8e62b;border-radius:999px;padding:.28rem .5rem;color:#e5dbd2;font-size:.72rem;white-space:nowrap;backdrop-filter:blur(8px)}
+.annual-nav button{min-width:34px;min-height:34px;background:none;border:0;border-radius:50%;font:400 1.15rem/1 system-ui;color:#f7e5c1;cursor:pointer}
+.annual-nav button:hover,.annual-nav button:focus-visible{background:#ffffff16}
+.annual-nav button:disabled{opacity:.35;cursor:default}
+#annual-pages:not([hidden]){display:flex;align-items:center;border-left:1px solid #ffffff25;padding-left:.25rem}
+.stage:is([data-opening],[data-clean],[data-focus]) :is(.annual-footer,.annual-nav){visibility:hidden;opacity:0}
+#annual-view,#annual-thanks{box-sizing:border-box;margin:auto;position:fixed;inset:0;width:fit-content;max-width:min(92vw,850px);max-height:90dvh;overflow:auto;padding:1.15rem;background:#11111b;border:1px solid #d7bf873f;border-radius:18px;color:#f4e8d9;box-shadow:0 24px 100px #000a;z-index:100}
+#annual-view::backdrop,#annual-thanks::backdrop{background:#03030ae0;backdrop-filter:blur(8px)}
+.annual-close{position:sticky;top:0;float:right;z-index:3;margin:0 0 .6rem .5rem;width:38px;height:38px;border:1px solid #ffffff30;border-radius:50%;background:#191922;color:#fff;font:1.5rem/1 system-ui;cursor:pointer}
+#annual-detail{clear:both;display:grid;justify-items:center;gap:1rem}
+#annual-detail img{max-height:72dvh;max-width:min(78vw,780px);width:auto;height:auto;object-fit:contain;border-radius:7px;display:block}
+.annual-caption{white-space:pre-wrap;text-align:center;max-width:65ch;font-size:1.04rem;margin:0}
+.annual-letter{background:linear-gradient(145deg,#fff1d0,#e1cfaa);color:#49392e;border:1px solid #a9916a;border-radius:4px;padding:clamp(1.4rem,5vw,3.25rem);width:min(65ch,72vw);font-family:"Long Cang","KaiTi",serif;box-sizing:border-box}
+.annual-letter h2{font-size:1.7rem;margin:0 0 1rem;font-weight:400;text-align:center}
+.annual-letter p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:clamp(1.2rem,2.4vw,1.65rem);line-height:1.8;margin:0}
+#annual-thanks article{clear:both;max-width:58ch;font:400 .92rem/1.75 system-ui,sans-serif}
+#annual-thanks h2{font:400 1.8rem "Long Cang","KaiTi",serif;color:#f7dfb7}
+#annual-thanks p{margin:.9em 0}#annual-thanks a{color:#f1d29d}
+.stage[data-focus] .focus-bar{display:none!important}
+@media (max-width:800px){.annual-nav{bottom:calc(max(1rem,env(safe-area-inset-bottom)) + 3.5rem)}.annual-footer{bottom:calc(max(1rem,env(safe-area-inset-bottom)) + 6.2rem)}.stage .signature-71{bottom:calc(max(1rem,env(safe-area-inset-bottom)) + 7.6rem);font-size:2.45rem}}
+@media (max-width:640px){
+.stage:not([data-opening]) .intro[data-astro-cid-6jukbrj4]{max-width:94vw;right:var(--gutter);top:max(1rem,env(safe-area-inset-top))}
+.stage:not([data-opening]) .title[data-astro-cid-jwurbz7j]{display:flex;font-size:clamp(1.6rem,6.3vw,2.3rem)}
+.stage .signature-71{font-size:2.8rem}
+.stage .toolbar[data-astro-cid-bwl4645o]{gap:.32rem}
+.stage .toolbar>.pill{padding-inline:.65rem}
+.annual-nav{padding:.16rem .35rem}
+}

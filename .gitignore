@@ -2,3 +2,12 @@
 public/
 node_modules/
 test-results/
+
+# Annual edition: never commit secrets or server-side content
+.env
+.env.*
+!.env.annual.example
+annual-data/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm

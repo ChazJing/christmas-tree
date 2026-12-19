@@ -1,0 +1,56 @@
+name: Annual memory — test and server image
+on:
+  push:
+    branches: [annual-2026]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/annual-2026'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      ADMIN_PASSWORD: ci-only-password-12345
+      COOKIE_SECURE: 'false'
+      PORT: '8082'
+      DATA_DIR: ${{ runner.temp }}/annual-preview-data
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --prefix annual --omit=dev --no-audit --no-fund
+      - run: node scripts/build-annual.mjs
+      - run: node --test tests/annual-api.test.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: |
+          node annual/server.mjs > /tmp/annual-server.log 2>&1 &
+          for i in $(seq 1 90); do
+            if curl -fsS http://127.0.0.1:8082/api/health; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:8082/api/health
+          python tests/annual-browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: annual-previews
+          path: test-results/
+          if-no-files-found: ignore
+  image:
+    if: github.ref == 'refs/heads/annual-2026'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f Dockerfile.annual -t annual2026:local .
+      - run: docker save annual2026:local | gzip -1 > annual2026-image.tar.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: annual2026-server-image
+          path: annual2026-image.tar.gz
+          retention-days: 14

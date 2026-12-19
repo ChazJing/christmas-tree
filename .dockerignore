@@ -1,0 +1,10 @@
+.git
+.vendor
+public
+node_modules
+**/node_modules
+test-results
+annual-data
+.env
+.env.*
+*.sqlite*

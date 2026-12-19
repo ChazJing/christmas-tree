@@ -1,0 +1,17 @@
+FROM node:24-bookworm-slim AS build
+WORKDIR /app
+RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates && rm -rf /var/lib/apt/lists/*
+COPY . .
+RUN npm install --prefix annual --omit=dev --no-audit --no-fund && node scripts/build-annual.mjs
+FROM node:24-bookworm-slim
+WORKDIR /app
+ENV NODE_ENV=production HOST=0.0.0.0 PORT=8082 DATA_DIR=/data COOKIE_SECURE=true
+COPY --from=build /app/public ./public
+COPY --from=build /app/content ./content
+COPY --from=build /app/annual/server.mjs ./annual/server.mjs
+COPY --from=build /app/annual/node_modules ./annual/node_modules
+RUN mkdir /data && chown node:node /data
+USER node
+EXPOSE 8082
+HEALTHCHECK --interval=30s --timeout=5s --start-period=120s CMD node -e "fetch('http://127.0.0.1:8082/api/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"
+CMD ["node","annual/server.mjs"]

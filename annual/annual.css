@@ -2,13 +2,14 @@
 .stage .signature-71 {font:400 clamp(2.7rem,4vw,4rem)/1 "Long Cang","STXingkai","KaiTi",cursive;color:#f4debd;letter-spacing:.03em}
 .stage .title[data-astro-cid-jwurbz7j]{font-family:"Long Cang","STXingkai","KaiTi",cursive;font-weight:400;line-height:1.18}
 .stage .title .line[data-astro-cid-jwurbz7j]{padding:.1em .12em;white-space:nowrap}
-.stage:not([data-opening]) .title[data-astro-cid-jwurbz7j]{font-size:clamp(1.8rem,3.25vw,3.9rem);gap:.1em}
+.stage:not([data-opening]) .intro[data-astro-cid-6jukbrj4]{left:max(var(--gutter),env(safe-area-inset-left));right:auto;justify-items:start;text-align:left}
+.stage:not([data-opening]) .title[data-astro-cid-jwurbz7j]{font-size:clamp(1.8rem,3.25vw,3.9rem);gap:.1em;justify-content:flex-start}
 .stage .corner[data-astro-cid-6jukbrj4]{top:6rem}
 .annual-footer {position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + .25rem);display:flex;align-items:center;justify-content:center;gap:clamp(.65rem,2vw,1.2rem);z-index:3;font:400 .75rem/1.3 system-ui,sans-serif;color:#c4b8a9;white-space:nowrap}
 .annual-footer a,.annual-footer button{font:inherit;color:inherit;text-decoration:none;background:none;border:0;display:inline-flex;align-items:center;min-height:28px;padding:0;cursor:pointer}
 .annual-footer :is(a,button):is(:hover,:focus-visible){color:#f4debd;text-decoration:underline}
 .stage .dock[data-astro-cid-6jukbrj4]{bottom:max(var(--edge),calc(env(safe-area-inset-bottom) + 2.25rem))}
-.stage .signature-71{bottom:calc(max(var(--edge),env(safe-area-inset-bottom)) + 1.25rem)}
+.stage .signature-71{left:auto;right:max(var(--gutter),env(safe-area-inset-right));bottom:calc(max(var(--edge),env(safe-area-inset-bottom) + 2.25rem) + var(--dock) + .4rem)}
 .annual-nav{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 2.25rem);transform:translateX(-50%);display:flex;align-items:center;gap:.4rem;z-index:3;background:#101019ad;border:1px solid #c9b8e62b;border-radius:999px;padding:.28rem .5rem;color:#e5dbd2;font-size:.72rem;white-space:nowrap;backdrop-filter:blur(8px)}
 .annual-nav button{min-width:34px;min-height:34px;background:none;border:0;border-radius:50%;font:400 1.15rem/1 system-ui;color:#f7e5c1;cursor:pointer}
 .annual-nav button:hover,.annual-nav button:focus-visible{background:#ffffff16}
@@ -29,9 +30,9 @@
 #annual-thanks h2{font:400 1.8rem "Long Cang","KaiTi",serif;color:#f7dfb7}
 #annual-thanks p{margin:.9em 0}#annual-thanks a{color:#f1d29d}
 .stage[data-focus] .focus-bar{display:none!important}
-@media (max-width:800px){.stage .dock[data-astro-cid-6jukbrj4]{bottom:calc(max(1rem,env(safe-area-inset-bottom)) + 1.25rem)}.annual-nav{bottom:calc(max(1rem,env(safe-area-inset-bottom)) + 4.75rem)}.stage .signature-71{bottom:calc(max(1rem,env(safe-area-inset-bottom)) + 5.45rem);font-size:2.45rem}}
+@media (max-width:800px){.stage .dock[data-astro-cid-6jukbrj4]{bottom:calc(max(1rem,env(safe-area-inset-bottom)) + 1.25rem)}.annual-nav{bottom:calc(max(1rem,env(safe-area-inset-bottom)) + 4.75rem)}.stage .signature-71{bottom:calc(max(1rem,env(safe-area-inset-bottom)) + 7.5rem);font-size:2.45rem}}
 @media (max-width:640px){
-.stage:not([data-opening]) .intro[data-astro-cid-6jukbrj4]{max-width:94vw;right:var(--gutter);top:max(1rem,env(safe-area-inset-top))}
+.stage:not([data-opening]) .intro[data-astro-cid-6jukbrj4]{max-width:calc(100vw - 2 * var(--gutter));top:max(1rem,env(safe-area-inset-top))}
 .stage:not([data-opening]) .title[data-astro-cid-jwurbz7j]{display:flex;font-size:clamp(1.6rem,6.3vw,2.3rem)}
 .stage .signature-71{font-size:2.8rem}
 .stage .toolbar[data-astro-cid-bwl4645o]{gap:.32rem}

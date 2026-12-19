@@ -42,9 +42,26 @@ with sync_playwright() as p:
         page.wait_for_function("!document.querySelector('xmas-tree').hasAttribute('data-opening')",timeout=15000)
         page.wait_for_function("Number(document.querySelector('xmas-tree').dataset.annualCards)=== "+("6" if mobile else "8"),timeout=45000)
         page.wait_for_timeout(5000)
+        assert page.evaluate("""async () => (await document.fonts.load('400 20px "LXGW WenKai Screen"','年度烟花测试')).length>0""")
+        page.wait_for_function("annual.fire.labelCount>0",timeout=45000)
+        page.wait_for_timeout(650)
         page.screenshot(path=f"test-results/annual-{label}.png")
         assert page.locator("h1").inner_text().find("年度记忆")>=0
         assert page.locator(".signature-71").inner_text()=="齐一"
+        title_box=page.locator(".intro").bounding_box()
+        signature_box=page.locator(".signature-71").bounding_box()
+        dock_box=page.locator(".stage .dock").bounding_box()
+        assert title_box["x"]<viewport["width"]*.12 and title_box["y"]<viewport["height"]*.12
+        assert signature_box["x"]>viewport["width"]*.65
+        assert signature_box["y"]>viewport["height"]*.60
+        assert signature_box["y"]+signature_box["height"]<=dock_box["y"]+1,(signature_box,dock_box)
+        assert page.evaluate("""() => {
+            const w=document.querySelector('xmas-tree').clientWidth,h=document.querySelector('xmas-tree').clientHeight;
+            const small=matchMedia('(max-width: 640px)').matches;
+            const scale=Math.min(1,(small?480:960)/w,(small?850:650)/h);
+            return annual.fire.canvas.width>Math.round(w*scale)&&annual.fire.canvas.height>Math.round(h*scale);
+        }""")
+
         footer=page.locator(".annual-footer")
         icp=footer.get_by_role("link",name="粤ICP备2026065690号-2",exact=True)
         assert icp.is_visible()

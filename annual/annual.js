@@ -109,18 +109,27 @@
   // A small opaque canvas is uploaded to the WebGL background shader only when updated.
   // The normal depth pass then naturally occludes fireworks with the real 3D objects.
   const cv=document.createElement('canvas'),ctx=cv.getContext('2d',{alpha:false});
-  const fire={canvas:cv,version:0},rockets=[],particles=[],labels=[];
+  const fire={canvas:cv,version:0,labelCount:0},rockets=[],particles=[],labels=[];
+  const wishFamily='"KaiTi","STKaiti","Kaiti SC","AR PL UKai CN","LXGW WenKai Screen",serif';
+  const warmWish=text=>document.fonts.load('400 20px "LXGW WenKai Screen"',text).catch(()=>{});
   const colors=['#ffd59b','#ff9fba','#a7d9ff','#b8a9ff','#ffa95c','#9de8ca','#fff6c9'];
   let W=1,H=1,lane=0,wishIndex=0,elapsed=0,previous=0;
   const rand=(a,b)=>a+Math.random()*(b-a),clamp=(x,a,b)=>Math.max(a,Math.min(x,b));
   function resize(){
     const w=Math.max(1,tree.clientWidth),h=Math.max(1,tree.clientHeight),scale=Math.min(1,small.matches?480/w:960/w,small.matches?850/h:650/h);
-    W=cv.width=Math.max(1,Math.round(w*scale));H=cv.height=Math.max(1,Math.round(h*scale));
-    rockets.length=particles.length=labels.length=0;ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);fire.version++;
+    // Preserve the original particle coordinates/size; modest supersampling keeps the wish
+    // glyph edges more defined when the texture is composited behind the tree.
+    W=Math.max(1,Math.round(w*scale));H=Math.max(1,Math.round(h*scale));
+    const resolution=small.matches?1.25:1.4;
+    cv.width=Math.max(1,Math.round(W*resolution));cv.height=Math.max(1,Math.round(H*resolution));
+    ctx.setTransform(cv.width/W,0,0,cv.height/H,0,0);
+    rockets.length=particles.length=labels.length=0;fire.labelCount=0;
+    ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);fire.version++;
   }
   resize();addEventListener('resize',resize);
   function launch(){
     const idx=lane++,left=idx%2===0,x=W*(left?rand(.12,.32):rand(.68,.88)),y=H*rand(.20,.60);
+    if(wishes.length&&idx%2===0)warmWish(wishes[wishIndex%wishes.length].text);
     rockets.push({x0:x+rand(-15,15),x,y0:H+10,y,t:0,life:rand(.8,1.45),color:colors[idx%colors.length],idx});
   }
   function explode(r){
@@ -133,7 +142,7 @@
     if(wishes.length&&r.idx%2===0){
       const text=wishes[wishIndex++%wishes.length].text;
       labels.push({text,x:r.x,y:r.y+Math.min(40,H*.05),age:0,life:4.7});
-      document.fonts.load('400 20px "Long Cang"',text).catch(()=>{});
+      warmWish(text);
     }
   }
   function frame(now){
@@ -156,14 +165,22 @@
       ctx.globalAlpha=(1-p.age/p.life)**.65;ctx.strokeStyle=p.color;ctx.lineWidth=p.size;ctx.beginPath();ctx.moveTo(p.px,p.py);ctx.lineTo(p.x,p.y);ctx.stroke();ctx.fillStyle=p.color;ctx.fillRect(p.x,p.y,p.size,p.size)
     }
     ctx.globalCompositeOperation='source-over';ctx.textAlign='center';ctx.textBaseline='top';
-    const size=Math.max(12,Math.min(23,W*.035));ctx.font='400 '+size+'px "Long Cang","KaiTi",serif';
+    const size=Math.max(12,Math.min(23,W*.035));ctx.font='400 '+size+'px '+wishFamily;
     for(let i=labels.length-1;i>=0;i--){
       const l=labels[i];l.age+=dt;if(l.age>=l.life){labels.splice(i,1);continue}
       const w=Math.min(W*.40,240),x=clamp(l.x,w/2+5,W-w/2-5);
       ctx.globalAlpha=Math.min(1,l.age*2,(l.life-l.age)*1.2);
-      ctx.fillStyle='#fff0cf';ctx.shadowColor='#ebc08b';ctx.shadowBlur=6;
-      wrap(ctx,l.text,w,7).forEach((s,i)=>ctx.fillText(s,x,l.y+i*size*1.2));
+      // A softer, smaller halo plus a lightly reinforced glyph edge retains the luminous
+      // look without blurring the strokes of the calligraphy.
+      ctx.fillStyle='#fff0cf';ctx.strokeStyle='#fff0cf';ctx.lineWidth=.30;
+      ctx.shadowColor='rgba(235,192,139,.45)';ctx.shadowBlur=2.5;
+      wrap(ctx,l.text,w,7).forEach((line,i)=>{
+        const y=l.y+i*size*1.2;
+        ctx.shadowBlur=2.5;ctx.fillText(line,x,y);
+        ctx.shadowBlur=0;ctx.strokeText(line,x,y);
+      });
     }
+    fire.labelCount=labels.length;
     ctx.shadowBlur=0;ctx.globalAlpha=1;fire.version++;
   }
   requestAnimationFrame(frame);

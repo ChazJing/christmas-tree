@@ -1,6 +1,6 @@
 // Annual edition: patch the pinned, tested original build without copying its renderer.
 import {spawnSync} from 'node:child_process';
-import {readFileSync,writeFileSync,cpSync,rmSync} from 'node:fs';
+import {readFileSync,writeFileSync,cpSync,rmSync,mkdirSync} from 'node:fs';
 import {resolve,join} from 'node:path';
 import assert from 'node:assert/strict';
 const root=resolve(import.meta.dirname,'..');
@@ -37,9 +37,9 @@ html=patch(html,'</xmas-tree>',`<div class="annual-nav" aria-label="记忆浏览
 <footer class="annual-footer" aria-label="网站页脚"><button type="button" id="annual-credits">致谢</button><a class="annual-icp" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">粤ICP备2026065690号-2</a><a href="/admin">管理</a></footer>
 <dialog id="annual-view" aria-label="记忆详情"><button class="annual-close" type="button" aria-label="关闭">×</button><div id="annual-detail"></div></dialog>
 <dialog id="annual-thanks" aria-labelledby="annual-thanks-title"><button class="annual-close" type="button" aria-label="关闭">×</button><article><h2 id="annual-thanks-title">致谢</h2>
-<p>特别感谢 <a href="https://github.com/Octy-10/xmas" target="_blank" rel="noopener noreferrer">十月（Octy-10）</a> 开源的粒子树、动画和交互（MIT License）。</p><p>烟花与管理设计参考 <a href="https://github.com/ChazJing/yn2606-template" target="_blank" rel="noopener noreferrer">yn2606-template</a>；庆典光标灵感来自 React Bits Pro · Celebration Cursor，独立实现，未使用 Pro 代码。</p><p>MediaPipe Tasks Vision / Hand Landmarker（Apache 2.0）；Long Cang、Pinyon Script、Archivo、Noto Sans SC（SIL OFL 1.1）。</p><p>背景音乐：HOYO-MiX《华灯星聚 Myriad of Lights》，版权归权利人所有。仅在好友之间分享，不进行任何商用。</p><p><a href="/LICENSE.txt">原项目许可</a> · <a href="https://github.com/ChazJing/christmas-tree/tree/annual-2026" target="_blank" rel="noopener noreferrer">源代码及完整致谢</a></p></article></dialog>
+<p>特别感谢 <a href="https://github.com/Octy-10/xmas" target="_blank" rel="noopener noreferrer">十月（Octy-10）</a> 开源的粒子树、动画和交互（MIT License）。</p><p>烟花与管理设计参考 <a href="https://github.com/ChazJing/yn2606-template" target="_blank" rel="noopener noreferrer">yn2606-template</a>；庆典光标灵感来自 React Bits Pro · Celebration Cursor，独立实现，未使用 Pro 代码。</p><p>MediaPipe Tasks Vision / Hand Landmarker（Apache 2.0）；Long Cang、Pinyon Script、Archivo、Noto Sans SC（SIL OFL 1.1）。烟花楷体后备字体：<a href="https://github.com/lxgw/LxgwWenKai-Screen" target="_blank" rel="noopener noreferrer">霞鹜文楷屏幕阅读版</a>（SIL OFL 1.1），<a href="https://github.com/chawyehsu/lxgw-wenkai-webfont" target="_blank" rel="noopener noreferrer">网页字体分包</a>（MIT）。</p><p>背景音乐：HOYO-MiX《华灯星聚 Myriad of Lights》，版权归权利人所有。仅在好友之间分享，不进行任何商用。</p><p><a href="/LICENSE.txt">原项目许可</a> · <a href="https://github.com/ChazJing/christmas-tree/tree/annual-2026" target="_blank" rel="noopener noreferrer">源代码及完整致谢</a></p></article></dialog>
 </xmas-tree>`);
-html=patch(html,'</head>','<link rel="stylesheet" href="./annual.css"></head>');
+html=patch(html,'</head>','<link rel="stylesheet" href="./fonts/wenkai/style.css"><link rel="stylesheet" href="./annual.css"></head>');
 html=patch(html,'<script id="xmas-gift-runtime">','<script src="./annual.js"></script><script id="xmas-gift-runtime">');
 // The original runtime previously fetched all preset pictures into IndexedDB. The annual
 // catalogue uses server-backed cards and only fetches visible thumbnails; music remains local.
@@ -129,6 +129,19 @@ html=patch(html,/<script type="module">(import\{a as e,i as t,r as n,t as r\}[^]
 });
 writeFileSync(path,html);
 for(const f of ['annual.js','annual.css','admin.html','admin.js','admin.css'])cpSync(join(root,'annual',f),join(out,f));
+// Self-host the Simplified Chinese screen Kai fallback, copying only its one weight's
+// unicode-range subsets. No external font requests during browsing.
+const fontPackage=join(root,'annual','node_modules','lxgw-wenkai-screen-webfont');
+const fontOut=join(out,'fonts','wenkai');
+const kaiCss=readFileSync(join(fontPackage,'lxgwwenkaigbscreen.css'),'utf8');
+const kaiFiles=[...kaiCss.matchAll(/url\('\.\/(files\/lxgwwenkaigbscreen-subset-\d+\.woff2)'\)/g)].map(m=>m[1]);
+assert(kaiFiles.length>0,'Missing Kai webfont subsets');
+mkdirSync(join(fontOut,'files'),{recursive:true});
+for(const f of kaiFiles)cpSync(join(fontPackage,f),join(fontOut,f));
+writeFileSync(join(fontOut,'style.css'),kaiCss);
+cpSync(join(fontPackage,'OFL.txt'),join(fontOut,'OFL.txt'));
+cpSync(join(fontPackage,'LICENSE'),join(fontOut,'LICENSE.txt'));
+
 // Photos are served only through the database-controlled route; keep the unchanged soundtrack.
 for(const f of JSON.parse(readFileSync(join(root,'content/config.json'),'utf8')).photos)rmSync(join(out,'content',f.file),{force:true});
 console.log('Built 2026 annual edition.');

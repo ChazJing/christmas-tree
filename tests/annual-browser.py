@@ -45,6 +45,24 @@ with sync_playwright() as p:
         page.screenshot(path=f"test-results/annual-{label}.png")
         assert page.locator("h1").inner_text().find("年度记忆")>=0
         assert page.locator(".signature-71").inner_text()=="齐一"
+        footer=page.locator(".annual-footer")
+        icp=footer.get_by_role("link",name="粤ICP备2026065690号-2",exact=True)
+        assert icp.is_visible()
+        assert icp.get_attribute("href")=="https://beian.miit.gov.cn/"
+        assert icp.get_attribute("target")=="_blank"
+        assert footer.get_by_role("link",name="管理").get_attribute("href")=="/admin"
+        # The footer is centered below the action controls on both viewports.
+        footer_box=footer.bounding_box()
+        icp_box=icp.bounding_box()
+        assert abs(icp_box["x"]+icp_box["width"]/2-viewport["width"]/2)<3
+        assert 0<=viewport["height"]-(footer_box["y"]+footer_box["height"])<=12
+        for element in [".annual-nav",".stage .dock"]:
+            box=page.locator(element).bounding_box()
+            assert box["y"]+box["height"]<=footer_box["y"]+1,(element,box,footer_box)
+        footer.get_by_role("button",name="致谢").click()
+        page.locator("#annual-thanks[open]").wait_for()
+        page.locator("#annual-thanks .annual-close").click()
+
         for action in ["upload","share","greeting","track","default-track","remove"]:
             assert page.locator(f"button[data-action='{action}']").count()==0
         page.locator("#annual-in").click(timeout=15000)

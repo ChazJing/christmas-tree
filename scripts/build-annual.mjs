@@ -94,17 +94,17 @@ html=patch(html,/<script type="module">(import\{a as e,i as t,r as n,t as r\}[^]
   p('for(let t of lt)H(e,t),at(e,...t.size,t.paper,t.ribbon);return H(e,{angle:1.85,radius:3.15,turn:-.25}),ot(e),H(e,{angle:3.95,radius:3.2,turn:.2}),st(e),new Float32Array(e.data)}',
     'for(let [angle,radius,turn,size,material] of [[1.85,3.25,-.2,.74,"annualGold"],[3.95,3.1,.15,.59,"annualBlue"],[.37,3.05,-.35,.52,"annualLilac"]]){H(e,{angle,radius,turn});e.annualStar(size,material)}return new Float32Array(e.data)}');
   p('ellipsoid(e,[t,n,r],a,o=tt){',`annualStar(size,material){
-    const pts=Array.from({length:10},(_,i)=>{const q=Math.PI/2+i*Math.PI/5,r=i%2?.53:1;return [Math.cos(q)*r,Math.sin(q)*r]});
+    const pts=Array.from({length:10},(_,i)=>{const q=Math.PI/2+i*Math.PI/5,r=i%2?.59:1;return [Math.cos(q)*r,Math.sin(q)*r]});
     // Rounded five-point contour (quadratic corner cuts) and a convex, pillowy extrusion.
     const outline=t=>{
       const f=((t%1+1)%1)*10,j=Math.floor(f),u=f-j,
         A=pts[(j+9)%10],B=pts[j],C=pts[(j+1)%10],
-        P=[B[0]*.78+A[0]*.22,B[1]*.78+A[1]*.22],Q=[B[0]*.78+C[0]*.22,B[1]*.78+C[1]*.22],
-        N=[C[0]*.78+B[0]*.22,C[1]*.78+B[1]*.22];
+        P=[B[0]*.68+A[0]*.32,B[1]*.68+A[1]*.32],Q=[B[0]*.68+C[0]*.32,B[1]*.68+C[1]*.32],
+        N=[C[0]*.68+B[0]*.32,C[1]*.68+B[1]*.32];
       if(u<.5){const z=u*2;return P.map((x,i)=>(1-z)**2*x+2*z*(1-z)*B[i]+z*z*Q[i])}
       return Q.map((x,i)=>x+(N[i]-x)*(u-.5)*2)
     };
-    const point=(t,u)=>{const q=outline(t),phi=Math.PI*u,r=Math.pow(Math.max(0,Math.sin(phi)),.6);return [size*q[0]*r,size*(.94+q[1]*r),size*.39*Math.cos(phi)]};
+    const point=(t,u)=>{const q=outline(t),phi=Math.PI*u,r=Math.pow(Math.max(0,Math.sin(phi)),.9);return [size*q[0]*r,size*(.94+q[1]*r),size*.50*Math.cos(phi)]};
     this.#r(100,18,(t,u)=>{
       let c=point(t,u),j=Math.min(.9999,Math.max(.0001,u)),a=m(point(t+.0001,j),point(t-.0001,j)),b=m(point(t,Math.min(1,j+.0001)),point(t,Math.max(0,j-.0001)));
       return [c,y(v(b,a),[0,0,u<.5?1:-1])]
@@ -113,18 +113,18 @@ html=patch(html,/<script type="module">(import\{a as e,i as t,r as n,t as r\}[^]
   p('uniform float uPresence;','uniform float uPresence;\nuniform float uTime;');
   p('vNormal = spinY(aNormal, uYaw);','vNormal = spinY(aNormal, uYaw);\n  if (vMaterial >= 11) vWorld.y += .035*(1.0+sin(uTime*1.35+float(vMaterial)*1.7))*uPresence;');
   p('vec4 surface = SURFACE[vMaterial];\n  vec2 finish = FINISH[vMaterial];',
-    'vec4 surface = vMaterial < 11 ? SURFACE[vMaterial] : vMaterial == 11 ? vec4(.95,.57,.20,.64) : vMaterial == 12 ? vec4(.24,.61,.92,.66) : vec4(.64,.36,.88,.64);\n  vec2 finish = vMaterial < 11 ? FINISH[vMaterial] : vec2(.08,.30);');
-  p('outColor = vec4(max(color, 0.0) * uDim * uDim, 1.0);','if (vMaterial >= 11) color += surface.rgb*.15;\n  outColor = vec4(max(color, 0.0) * uDim * uDim, 1.0);');
+    'vec4 surface = vMaterial < 11 ? SURFACE[vMaterial] : vMaterial == 11 ? vec4(.96,.67,.33,.64) : vMaterial == 12 ? vec4(.37,.72,.94,.66) : vec4(.71,.52,.96,.64);\n  vec2 finish = vMaterial < 11 ? FINISH[vMaterial] : vec2(.08,.30);');
+  p('outColor = vec4(max(color, 0.0) * uDim * uDim, 1.0);','if (vMaterial >= 11) {\n    vec3 key = normalize(vec3(-.5,.85,.95));\n    float diffuseLight = max(dot(n,key),0.0);\n    float softHighlight = pow(max(dot(n,normalize(key+v)),0.0),16.0);\n    float rim = pow(1.0-facing,2.5);\n    color = surface.rgb*(.37+.69*diffuseLight)+vec3(1.0,.91,.79)*(.33*softHighlight+.14*rim);\n  }\n  outColor = vec4(max(color, 0.0) * uDim * uDim, 1.0);');
   p('decor:e(t,n.decor,[`uViewProj`,`uYaw`,`uPresence`,`uEye`,`uIgnite`,`uDim`])','decor:e(t,n.decor,[`uViewProj`,`uYaw`,`uPresence`,`uEye`,`uIgnite`,`uDim`,`uTime`])');
   p('t.uniform1f(n.uPresence,e.presence),','t.uniform1f(n.uPresence,e.presence),t.uniform1f(n.uTime,e.time),');
   // Composite the fireworks *inside* the engine's background, before 3D geometry.
   p('$e=`#version 300 es\nprecision highp float;','$e=`#version 300 es\nprecision highp float;\nuniform sampler2D uAnnualFireworks;');
   p('outColor = vec4(max(c, 0.0) * uDim, 1.0);',
-    'c += pow(texture(uAnnualFireworks,vec2(vUv.x,1.0-vUv.y)).rgb,vec3(1.8))*.75;\n  outColor = vec4(max(c, 0.0) * uDim, 1.0);');
+    'c += pow(texture(uAnnualFireworks,vec2(vUv.x,1.0-vUv.y)).rgb,vec3(1.8))*.95;\n  outColor = vec4(max(c, 0.0) * uDim, 1.0);');
   p('background:e(t,n.background,[`uAspect`','background:e(t,n.background,[`uAnnualFireworks`,`uAspect`');
-  p('gt=class e{#palette;','gt=class e{#annualTex;#annualVersion=-1;#palette;');
+  p('gt=class e{#palette;','gt=class e{#annualTex;#annualVersion=-1;#annualWidth=1;#annualHeight=1;#palette;');
   p('this.#e=e,this.#t=t;let i=r.first+r.count;','this.#e=e,this.#t=t;this.#annualTex=e.createTexture();e.bindTexture(e.TEXTURE_2D,this.#annualTex);e.texImage2D(e.TEXTURE_2D,0,e.RGBA,1,1,0,e.RGBA,e.UNSIGNED_BYTE,new Uint8Array([0,0,0,255]));e.texParameteri(e.TEXTURE_2D,e.TEXTURE_MIN_FILTER,e.LINEAR);e.texParameteri(e.TEXTURE_2D,e.TEXTURE_MAG_FILTER,e.LINEAR);e.texParameteri(e.TEXTURE_2D,e.TEXTURE_WRAP_S,e.CLAMP_TO_EDGE);e.texParameteri(e.TEXTURE_2D,e.TEXTURE_WRAP_T,e.CLAMP_TO_EDGE);let i=r.first+r.count;');
-  p('t.useProgram(this.#t.background),t.uniform1f(a.uAspect,r/i)','t.useProgram(this.#t.background),t.activeTexture(t.TEXTURE0),t.bindTexture(t.TEXTURE_2D,this.#annualTex),globalThis.annual.fire.version!==this.#annualVersion&&(this.#annualVersion=globalThis.annual.fire.version,t.texImage2D(t.TEXTURE_2D,0,t.RGBA,t.RGBA,t.UNSIGNED_BYTE,globalThis.annual.fire.canvas)),t.uniform1i(a.uAnnualFireworks,0),t.uniform1f(a.uAspect,r/i)');
+  p('t.useProgram(this.#t.background),t.uniform1f(a.uAspect,r/i)','t.useProgram(this.#t.background),t.activeTexture(t.TEXTURE0),t.bindTexture(t.TEXTURE_2D,this.#annualTex),globalThis.annual.fire.version!==this.#annualVersion&&(this.#annualVersion=globalThis.annual.fire.version,(this.#annualWidth===globalThis.annual.fire.canvas.width&&this.#annualHeight===globalThis.annual.fire.canvas.height?t.texSubImage2D(t.TEXTURE_2D,0,0,0,t.RGBA,t.UNSIGNED_BYTE,globalThis.annual.fire.canvas):(this.#annualWidth=globalThis.annual.fire.canvas.width,this.#annualHeight=globalThis.annual.fire.canvas.height,t.texImage2D(t.TEXTURE_2D,0,t.RGBA,t.RGBA,t.UNSIGNED_BYTE,globalThis.annual.fire.canvas)))),t.uniform1i(a.uAnnualFireworks,0),t.uniform1f(a.uAspect,r/i)');
   return '<script type="module">'+code+'</script>';
 });
 writeFileSync(path,html);

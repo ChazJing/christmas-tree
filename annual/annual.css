@@ -26,7 +26,7 @@
 #annual-thanks h2{font:400 1.8rem "Long Cang","KaiTi",serif;color:#f7dfb7}
 #annual-thanks p{margin:.9em 0}#annual-thanks a{color:#f1d29d}
 .stage[data-focus] .focus-bar{display:none!important}
-@media (max-width:800px){.annual-nav{bottom:calc(max(1rem,env(safe-area-inset-bottom)) + 3.5rem)}.annual-footer{bottom:calc(max(1rem,env(safe-area-inset-bottom)) + 6.2rem)}.stage .signature-71{bottom:calc(max(1rem,env(safe-area-inset-bottom)) + 7.6rem);font-size:2.45rem}}
+@media (max-width:800px){.annual-nav{bottom:calc(max(1rem,env(safe-area-inset-bottom)) + 3.5rem)}.annual-footer{bottom:calc(max(1rem,env(safe-area-inset-bottom)) + 4.1rem)}.stage .signature-71{bottom:calc(max(1rem,env(safe-area-inset-bottom)) + 5.45rem);font-size:2.45rem}}
 @media (max-width:640px){
 .stage:not([data-opening]) .intro[data-astro-cid-6jukbrj4]{max-width:94vw;right:var(--gutter);top:max(1rem,env(safe-area-inset-top))}
 .stage:not([data-opening]) .title[data-astro-cid-jwurbz7j]{display:flex;font-size:clamp(1.6rem,6.3vw,2.3rem)}

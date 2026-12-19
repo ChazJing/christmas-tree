@@ -140,7 +140,7 @@
     requestAnimationFrame(frame);
     if(document.hidden||reduced.matches||tree.hasAttribute('data-opening')){previous=now;return}
     if(now-previous<45)return;
-    const dt=Math.min(.10,(now-previous)/1000);previous=now;
+    const dt=Math.min(.20,(now-previous)/1000);previous=now;
     elapsed+=dt;
     if(elapsed>(small.matches?3.6:2.4)){elapsed=0;launch()}
     ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
